@@ -1,20 +1,30 @@
+<div align="center">
+
 # ClinicCompanion
 
-**CARS — Clinic Appointment & Record System**
+**CARS &nbsp;·&nbsp; Clinic Appointment &amp; Record System**
 
-ClinicCompanion helps patients plan a clinic visit and stay connected with their care team. Patients can browse specialties and doctors before signing in, choose an available appointment time, and return after a visit to review notes, prescriptions and shared files.
+Find a doctor, book a visit and return to your care notes whenever you need them.
 
-## From booking to follow-up
+</div>
 
-- **Patients** can register, book a visit, reschedule or cancel eligible appointments, and access their own records.
-- **Receptionists** coordinate appointments, confirm visits and help patients manage their schedules.
-- **Doctors** review assigned visits, document care and share supporting files with patients.
-- **Administrators** manage accounts, specialties, doctor availability and clinic activity logs.
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/home-mobile.jpg">
+  <img src="docs/images/home.jpg" width="100%" alt="ClinicCompanion homepage with appointment booking, doctor search and five medical specialties">
+</picture>
 
-Each role has a dedicated view. The clinic calendar brings appointments and availability together, while completed visits keep clinical notes and attachments linked to the correct patient.
+## From the first search to the next visit
 
-## Technology
+ClinicCompanion connects patients with their clinic before, during and after an appointment. Each visit brings the booking, the doctor’s notes and any shared files together, so patients can find everything from that visit in one place.
 
-The responsive React and TypeScript website connects to an ASP.NET Core 10 API. PostgreSQL stores clinic data, and ASP.NET Core Identity manages accounts. The API checks roles and record ownership before granting access.
+| **01 &nbsp; Choose a doctor** | **02 &nbsp; Plan the visit** | **03 &nbsp; Review your care** |
+| :--- | :--- | :--- |
+| Browse specialties or search by name before creating an account. | Pick an available time, explain the reason for your visit and track confirmation. | Open a completed visit to read notes, review prescriptions and download shared files. |
 
-The project includes fictional development data for demonstrations. Deployment and privacy reviews are required before handling real patient information.
+## Behind each appointment
+
+**Receptionists** coordinate bookings, confirm visits and help patients change their plans.
+
+**Doctors** see their assigned appointments, document treatment and share files with patients.
+
+**Clinic administrators** manage staff accounts, specialties and working hours so patients can book the right doctor at the right time.
