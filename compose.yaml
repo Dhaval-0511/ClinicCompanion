@@ -1,0 +1,59 @@
+name: cars-local
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: cars
+      POSTGRES_PASSWORD: ${CARS_OWNER:?Use compose.ps1}
+      CARS_DB_PASSWORD: ${CARS_SERVICE:?Use compose.ps1}
+      CARS_AUDIT_PASSWORD: ${CARS_AUDIT:?Use compose.ps1}
+    volumes:
+      - dbdata:/var/lib/postgresql
+      - ./server/database:/bootstrap:ro
+      - ./server/database/docker-init.sql:/docker-entrypoint-initdb.d/01-cars.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d cars"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  redis:
+    image: redis:7.4.6-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    build: ./server
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Default: Host=db;Database=cars;Username=clinic_api;Password=${CARS_SERVICE};SSL Mode=Disable
+      ConnectionStrings__Audit: Host=db;Database=cars;Username=clinic_reader;Password=${CARS_AUDIT};SSL Mode=Disable
+      ConnectionStrings__Redis: redis:6379
+      Jwt__Key: ${CARS_JWT:?Use compose.ps1}
+      Clinic__Origin: http://127.0.0.1:3000
+      Storage__Root: /data/files
+      Mail__Pickup: /data/mail
+      Seed__AdminEmail: admin@example.test
+      Seed__Password: ${CARS_FIXTURE:?Use compose.ps1}
+      Seed__Fixtures: "true"
+    volumes:
+      - uploads:/data/files
+      - pickup:/data/mail
+      - keys:/home/app/.aspnet/DataProtection-Keys
+    ports: ["127.0.0.1:8080:8080"]
+  web:
+    build: ./client
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:8080"]
+volumes:
+  dbdata:
+  uploads:
+  pickup:
+  keys:

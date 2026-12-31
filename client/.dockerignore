@@ -1,0 +1,8 @@
+node_modules
+dist
+.env*
+originals
+test-results
+*.log
+*.mjs
+tests

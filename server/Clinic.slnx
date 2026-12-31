@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/database/">
+    <File Path="database/README.md" />
+    <File Path="database/001_cars.sql" />
+    <File Path="database/reference.sql" />
+    <File Path="database/verify.sql" />
+    <File Path="database/rehearse.sql" />
+    <File Path="database/deploy.sql" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/LocalRun.md" />
+    <File Path="README.md" />
+    <File Path="docs/Auth.md" />
+    <File Path="docs/Database.md" />
+    <File Path="docs/DatabaseChecks.md" />
+  </Folder>
+  <Project Path="src/Clinic.Api/Clinic.Api.csproj" />
+  <Project Path="src/Clinic.Application/Clinic.Application.csproj" />
+  <Project Path="src/Clinic.Domain/Clinic.Domain.csproj" />
+  <Project Path="src/Clinic.Infrastructure/Clinic.Infrastructure.csproj" />
+  <Project Path="tests/Clinic.IntegrationTests/Clinic.IntegrationTests.csproj" />
+  <Project Path="tests/Clinic.UnitTests/Clinic.UnitTests.csproj" />
+</Solution>

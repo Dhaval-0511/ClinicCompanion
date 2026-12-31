@@ -1,0 +1,58 @@
+ClinicCompanion (CARS) | Windows local setup
+
+Install once
+  Node.js 22, .NET 10 SDK and PostgreSQL 18 with command-line tools.
+  Add C:\Program Files\PostgreSQL\18\bin to PATH if needed.
+  Open a new PowerShell window and check each command.
+    node --version
+    npm.cmd --version
+    dotnet --list-sdks
+    psql --version
+    Get-Command initdb,pg_ctl
+
+No Visual Studio, Docker or Neon account is required.
+Use a regular Windows account. Open two PowerShell terminals in the
+project folder containing README.md, client and server.
+
+1. Start the API and local database in terminal 1
+    .\server\dev.ps1 run
+
+   If script execution is blocked, use this command for the trusted script.
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\server\dev.ps1 run
+
+   The first run restores dependencies, creates a separate PostgreSQL
+   database on port 55490 and adds fictional users. Keep this window open.
+   Check http://127.0.0.1:5188/health
+
+2. Start the website in terminal 2
+    Set-Location client
+    npm.cmd ci
+    npm.cmd run dev -- --host 127.0.0.1 --strictPort
+
+   Run npm.cmd ci on first use or after package-lock.json changes.
+   Open http://127.0.0.1:5173/ and use Register or Sign in.
+   If a port is in use, check for a running copy before starting another.
+
+3. Local accounts
+   patient1@example.test
+   doctor1@example.test
+   reception@example.test
+   admin@example.test
+
+   To read the generated test password privately, open PowerShell
+   in the project folder and run
+    'Dev!2a' + [IO.File]::ReadAllText((Resolve-Path server/.local/seed))
+
+   Development password reset messages are saved as .eml files in
+   server\.local\development-mail. They are not sent externally.
+   Keep server\.local private. Use fictional data only.
+
+4. Stop and restart
+   Press Ctrl+C in each running terminal. From the project folder run
+    .\server\dev.ps1 stop-dev
+   Your data stays on disk. Repeat steps 1 and 2 to start again.
+
+Optional homepage contact details
+   In client\.env.local set the verified values for VITE_CLINIC_PHONE,
+   VITE_CLINIC_EMAIL, VITE_CLINIC_ADDRESS and VITE_CLINIC_HOURS, one
+   NAME=value per line. Restart Vite. All VITE_ values are public.

@@ -1,0 +1,5 @@
+<RunSettings><DataCollectionRunSettings><DataCollectors>
+<DataCollector friendlyName="XPlat Code Coverage"><Configuration>
+<ExcludeByFile>**/Persistence/Migrations/*.cs</ExcludeByFile>
+</Configuration></DataCollector>
+</DataCollectors></DataCollectionRunSettings></RunSettings>

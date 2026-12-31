@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  
+  <ItemGroup>
+    <ProjectReference Include="../Clinic.Domain/Clinic.Domain.csproj" />
+    <ProjectReference Include="../Clinic.Application/Clinic.Application.csproj" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.*" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.*" />
+    <PackageReference Include="Dapper" Version="2.1.*" />
+    <PackageReference Include="EFCore.NamingConventions" Version="10.*" />
+  </ItemGroup>
+</Project>

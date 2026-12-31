@@ -1,0 +1,210 @@
+.access {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  padding: 20px;
+  background: white;
+}
+.access aside {
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, #dff4ee 0%, #dff4ee 34%, transparent 64%),
+    url("/hills.jpg") 82% bottom / auto 66% no-repeat,
+    #dff4ee;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(28px, 4vw, 74px);
+}
+.access aside > div {
+  margin-top: clamp(48px, 10vh, 140px);
+}
+.access h2 {
+  font-size: clamp(38px, 4.3vw, 78px);
+  line-height: 1.08;
+  color: #103a38;
+  letter-spacing: -0.052em;
+}
+.access aside p {
+  font-size: 17px;
+  max-width: 370px;
+  color: #365856;
+  margin-top: 18px;
+}
+.access main {
+  padding: 32px;
+  display: grid;
+  place-items: center;
+}
+.auth-form {
+  width: min(100%, 426px);
+  min-width: 0;
+  animation: appear 0.25s ease;
+}
+.auth-form h1 {
+  margin-bottom: 9px;
+}
+.auth-form > p {
+  margin-bottom: 28px;
+  font-size: 15px;
+}
+.auth-form form {
+  display: grid;
+  gap: 19px;
+}
+.auth-form form small {
+  margin-top: -10px;
+}
+.auth-form .btn,
+.auth-form .outline {
+  width: 100%;
+  min-height: 49px;
+  font-size: 15px;
+}
+.auth-form a:not(.btn) {
+  color: var(--green);
+  font-weight: 610;
+  font-size: 14px;
+}
+.auth-form a:hover {
+  text-decoration: underline;
+}
+.entry {
+  position: relative;
+  margin-top: 7px;
+  color: var(--sub);
+}
+.entry svg {
+  width: 18px;
+  height: 18px;
+}
+.entry > svg,
+.entry button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 14px;
+}
+.entry input {
+  padding: 13px 12px 13px 43px;
+  color: var(--ink);
+  background: #fbfdfd;
+  border-color: #d8e3e4;
+}
+.entry input[name="password"],
+.entry input[name="confirm"] {
+  padding-right: 45px;
+}
+.entry button {
+  left: auto;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.entry input:focus {
+  outline: 3px solid #dff5ef;
+  border-color: var(--green);
+}
+.auth-form .auth-switch {
+  text-align: center;
+  font-size: 14px;
+  margin: 22px 0;
+}
+.divider,
+.updated {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--sub);
+  margin-bottom: 16px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.notice {
+  text-align: center;
+  margin: 24px auto 0;
+  max-width: 330px;
+  line-height: 1.6;
+}
+.auth-form [role="alert"] {
+  color: #ad2525;
+}
+.identity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.identity > div {
+  min-width: 0;
+}
+.mailbox,
+.updated,
+.auth-symbol {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--soft);
+  color: var(--green);
+  margin-bottom: 20px;
+}
+.mailbox p {
+  margin: 12px 0;
+}
+.auth-symbol {
+  width: 60px;
+  height: 60px;
+  padding: 14px;
+}
+.back {
+  margin-bottom: 32px;
+}
+@media (max-width: 840px) {
+  .access {
+    display: block;
+    padding: 12px;
+  }
+  .access aside {
+    background:
+      linear-gradient(90deg, #dff4ee 5%, transparent 72%),
+      url("/hills.jpg") 64% 54% / cover;
+    padding: 22px;
+    border-radius: 18px;
+    min-height: 118px;
+  }
+  .access aside > div {
+    display: none;
+  }
+  .access main {
+    padding: 30px 12px;
+  }
+  .auth-form h1 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 500px) {
+  .identity {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .auth-form form {
+    gap: 16px;
+  }
+  .access main {
+    padding: 25px 8px;
+  }
+  .auth-form > p {
+    margin-bottom: 20px;
+  }
+  .access aside {
+    min-height: 96px;
+    padding: 16px;
+  }
+  .auth-form a:not(.btn) {
+    font-size: 13px;
+  }
+}
